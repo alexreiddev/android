@@ -226,6 +226,9 @@ revoke all on function public.blob_rate_limit_hit(text, text, integer, integer) 
 revoke all on function public.blob_submit(text, text, jsonb) from public;
 grant execute on function public.blob_rate_limit_hit(text, text, integer, integer) to anon, service_role;
 grant execute on function public.blob_submit(text, text, jsonb) to anon, service_role;
+-- Supabase's default privileges also grant to `authenticated`; BLOB doesn't need that.
+revoke execute on function public.blob_rate_limit_hit(text, text, integer, integer) from authenticated;
+revoke execute on function public.blob_submit(text, text, jsonb) from authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Storage: private bucket for Atelier inspiration images

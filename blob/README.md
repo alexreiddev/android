@@ -37,6 +37,18 @@ See `.env.example` for the full list with comments.
 
 ## Database
 
+**Current setup:** BLOB shares the `safehouse` Supabase project. Every BLOB object is prefixed `blob_`. The site never holds safehouse's service-role key: it uses the public key plus its own secret, `BLOB_DB_SECRET`. Only the secret's SHA-256 hash is stored in the database (`blob_config`).
+
+**Set or rotate the secret:**
+1. Make a long random value, e.g. run `openssl rand -hex 32` (or use any password generator, 40+ characters).
+2. In Vercel → blob-site → Settings → Environment Variables, add `BLOB_DB_SECRET` with that value (Production + Preview, type Sensitive).
+3. In Supabase → safehouse → SQL Editor, run (with your value between the quotes):
+   ```sql
+   update public.blob_config set value = encode(sha256(convert_to('YOUR_SECRET', 'UTF8')), 'hex') where key = 'submit_secret_hash';
+   ```
+4. Redeploy the latest production deployment in Vercel.
+
+
 SQL migrations live in `supabase/migrations/`. Apply with the Supabase CLI (`supabase db push`) or paste into the SQL editor. They create:
 
 - `waitlist`, `b2b_enquiries`, `atelier_commissions`, `contact_messages`, `reservations` (RLS on, **no** policies, no anon access)
