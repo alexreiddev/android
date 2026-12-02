@@ -18,4 +18,4 @@ Score each property 0–2 on every line. Approach the highest scores first. Aim 
 
 **Where to find them:** your own network first, then homestay and plantation-stay listings by district (Wayanad, Idukki/Munnar, Thekkady, Alappuzha backwaters, Kannur, Thrissur hills), district tourism councils, and architects or landscape designers who work on resorts.
 
-Track them in `shortlist.csv`.
+Track them in `shortlist.csv`. A starter list of 17 is already in it (see `shortlist-starter.md`).
